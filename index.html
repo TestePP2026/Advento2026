@@ -63,6 +63,7 @@ dialog button{background:var(--red);color:#fff;border:0;border-radius:20px;paddi
 .op{display:block;width:100%;margin:8px 0;background:#fff;color:#3a1f24;border:2px solid var(--red);border-radius:12px;padding:10px;font:inherit;cursor:pointer}
 .vez{color:var(--red);font-weight:bold}.rep{color:var(--red);font-weight:bold}
 dialog img{max-width:100%;max-height:40vh;border-radius:12px;margin-bottom:10px}#ex{margin-bottom:14px}
+.ck{display:block;text-align:left;margin:8px 0;cursor:pointer}.ck input{width:18px;height:18px;vertical-align:middle;margin-right:6px}
 </style>
 </head>
 <body>
@@ -126,16 +127,16 @@ const DIAS = {
  17:{e:"🎨",t:"O mesmo desenho",x:"Desafio: desenhamos um ao outro em 2 minutos, sem espreitar. Depois comparamos!"},
  18:{e:"🔮",t:"Daqui a um ano",x:"Onde gostavas que estivéssemos daqui a um ano?\nE uma padinha bem quentinha para a noite fria.",op:["Numa casa só nossa 🏡","A viajar pelo mundo ✈️","Numa praia sossegada 🏖️","Outra 💭"],r:"Boa escolha! Hoje à noite conta-me porquê."},
  19:{e:"🎄",t:"Sobremesa de Natal",x:"Hoje fazemos juntos uma sobremesa de Natal."},
- 20:{e:"🛁",t:"Noite de spa",x:"Noite de spa em casa: máscaras, música calma e luzes baixas."},
- 21:{e:"🌙",t:"A noite mais longa",x:"A noite mais longa do ano: sem agenda e sem pressas. Só nós os dois."},
- 22:{e:"🏅",t:"Prémios do ano",x:"Hoje há cerimónia de prémios: cada um inventa 3 prémios engraçados para o outro (por exemplo, “Maior dorminhoco(a)” ou “Melhor ressonar”) e entrega-os ao jantar, com direito a discurso de agradecimento. 🏅"},
- 23:{e:"🏆",t:"Quiz: 1 contra 1",x:"Quem sabe mais? 5 perguntas, o telemóvel passa de mão em mão.",quiz:{premio:"Ganha o troféu do Natal 🏆",p:[
+ 20:{e:"🎒",t:"Preparação para a Serra da Estrela",x:"Amanhã começa a nossa escapadinha! Hoje é dia de preparar tudo. Check-list:",chk:["Roupa quente às camadas (gorro, luvas e cachecol)","Botas impermeáveis e meias quentes","Protetor solar e óculos de sol (a neve reflete a luz)","Carregadores e powerbank","Documentos e reservas","Garrafa de água, snacks e um termo","Carro pronto (pneus, combustível ou bateria e correntes de neve, se for preciso)","Telemóvel com espaço livre para as fotografias"]},
+ 21:{e:"🏔️",t:"Serra da Estrela",x:"Bem-vinda à nossa escapadinha à Serra da Estrela!! Vamos aproveitar ao máximo estes 3 dias!"},
+ 22:{e:"❄️",t:"Continua a escapadinha",x:"Continuação da viagem à serra. Esperemos que hoje dê para visitar a Torre e, sobretudo, ver a neve!!!"},
+ 23:{e:"💪",t:"Passou tão rápido…",x:"Passou demasiado rápido… mas ainda há tempo para fazer uma PR!\n\nE para decidir quem fica com a glória: quiz 1 contra 1, 5 perguntas, o telemóvel passa de mão em mão.",quiz:{premio:"Ganha o troféu do Natal 🏆",p:[
    {q:"Quantos corações tem um polvo?",o:["1","2","3","8"],c:2},
    {q:"Quanto tempo demora a luz do Sol a chegar à Terra?",o:["8 segundos","8 minutos","8 horas","8 dias"],c:1},
    {q:"Qual é o osso mais pequeno do corpo humano?",o:["Rótula","Estribo","Falange","Clavícula"],c:1},
    {q:"De que país vem a tradição da árvore de Natal decorada?",o:["EUA","Itália","Alemanha","Suécia"],c:2},
    {q:"Que país tem mais ilhas no mundo?",o:["Indonésia","Filipinas","Japão","Suécia"],c:3}]}},
- 24:{e:"🎅",t:"Véspera de Natal",x:"Feliz Natal, meu amor.\nO último presente não está aqui, está ao teu lado. ♥"}
+ 24:{e:"🎅",t:"Véspera de Natal",x:"Feliz Natal, kikinha!\nEspero que gostes da prenda do seu namorado!\nAgora que venha o ano novo!"}
 };
 
 /* =====================================================
@@ -193,6 +194,15 @@ function abrir(n){
       w.querySelectorAll("button").forEach(x => x.disabled = true);
       const r = document.createElement("p"); r.className = "rep"; r.textContent = d.pq.r; w.appendChild(r);
     }; w.appendChild(b); });
+    ex.appendChild(w);
+  }
+  if (d.chk) {
+    let st = {}; try { st = JSON.parse(localStorage.getItem("advento-chk") || "{}"); } catch (e) {}
+    const w = document.createElement("div");
+    d.chk.forEach((t, k) => { const id = d.t + k, l = document.createElement("label"), i = document.createElement("input");
+      l.className = "ck"; i.type = "checkbox"; i.checked = !!st[id];
+      i.onchange = () => { st[id] = i.checked; try { localStorage.setItem("advento-chk", JSON.stringify(st)); } catch (e) {} };
+      l.appendChild(i); l.appendChild(document.createTextNode(" " + t)); w.appendChild(l); });
     ex.appendChild(w);
   }
   (d.rk || []).forEach(r => ex.appendChild(ranking(r)));
